@@ -1,4 +1,3 @@
-
 ### 1. Instalación en clientes.
 
 * Para instalar en servidores de aula, thinclients y portátiles, añadir en las siguientes clases específicas: 
@@ -29,12 +28,12 @@
 
           /etc/cups/printers.conf
 
-  añadiendo lo que está en negrita a la impresora seleccionada en los ejemplos::
+  añadiendo el prefijo **tea4cups://** como en los siguientes ejemplos:
 
           ...
-          DeviceURI **tea4cups://**socket://192.168.1.100:9100
+          DeviceURI tea4cups://socket://192.168.1.100:9100
           ...
-          DeviceURI **tea4cups://**usb://Samsung/ML-1210 
+          DeviceURI tea4cups://usb://Samsung/ML-1210 
 
 * Hay que tener cuidado con una cosa: si ponemos el filtro tea4cups en varias colas de impresión         conectadas en cascada a la misma impresora, en la contabilidad los trabajos apareceran  repetidos. El caso tipico es una impresora usb conectada a un PC y compartida hacia otros  PC. En ese caso el filtro tea4cups debe ponerse solamente en el PC conectado fisicamente a la impresora, no en todos los demás.
 

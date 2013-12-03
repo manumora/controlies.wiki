@@ -1,8 +1,8 @@
-# 1. Descarga del paquete
+###  1. Descarga del paquete### 
 
 * Bajar el fichero controlies_X.Y.Z-N_all.deb desde https://github.com/manumora/controlies/tree/master/packages
 
-# 2. Servidor ldap
+###  2. Servidor ldap
 
 * Precaución: hacer copia de seguridad de controlies tal como está instalado:
 
@@ -16,6 +16,9 @@
 		apt-get -f install
 
 * Reiniciar apache2:
+
 		/etc/init.d/apache2/restart
 
-#3. Servidor NFS.
+### 3. Servidor NFS.
+
+### 4. Servidor puppet para workstations.

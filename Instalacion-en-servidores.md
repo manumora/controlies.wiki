@@ -18,7 +18,7 @@
 
 * Reiniciar apache2:
 
-		/etc/init.d/apache2/restart
+		/etc/init.d/apache2 restart
 
 ### 3. Servidor NFS.
 

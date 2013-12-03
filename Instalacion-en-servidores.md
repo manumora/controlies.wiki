@@ -78,3 +78,9 @@ En el caso de que tengamos un servidor puppet independiente en un tercer servido
 
             /etc/init.d/apache2 restart
 
+### 5. Verificación de que funciona.
+
+* Entrar en controlies a través de la interfaz web, como se ha hecho siempre.
+* Entrar en las siguientes opciones de menú:
+    * Gestión/Configuración: verificar que se puede configurar entre otras cosas una cuenta de correo para el envío de alertas.
+    * Base de Datos/Seguimiento/Seguimiento de usuarios, maquinas, thinclients e impresión. Ver que se puede entrar en las opciones y que aparecen los grid vacíos.

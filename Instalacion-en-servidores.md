@@ -1,7 +1,7 @@
 ###  1. Descarga del paquete y las tareas puppet. 
 
 * Bajar el fichero controlies_X.Y.Z-N_all.deb desde https://github.com/manumora/controlies/tree/master/packages
-* Bajar las [tres tareas puppet](https://github.com/manumora/controlies/wiki/Tareas-puppet) (instala_controlies, actualiza_controlies, controlies_borrar_antiguos) desde https://github.com/manumora/controlies/tree/master/puppet.
+* Bajar las [tres tareas puppet](https://github.com/manumora/controlies/wiki/Tareas-puppet) (instala_controlies, actualizaciones_controlies, controlies_borrar_antiguos) desde https://github.com/manumora/controlies/tree/master/puppet.
 
 ###  2. Servidor ldap.
 

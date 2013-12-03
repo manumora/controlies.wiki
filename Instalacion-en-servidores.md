@@ -22,16 +22,59 @@
 
 ### 3. Servidor NFS.
 
-* Para que el servidr puppet mande los informes a controlies, proceder a añadir /etc/puppet/puppet.conf  las siguientes líneas:
+* Para que el servidor puppet mande los informes a controlies, proceder a añadir en /etc/puppet/puppet.conf las siguientes líneas:
 
-                [main] 
-                ....... 
-                reports=store,http 
-                reporturl=http://ldap.vguadalupe/controlies/init/registro/actualizalogpuppet 
-                [master] 
-                ....
+         [main] 
+         ....... 
+         reports=store,http 
+         reporturl=http://ldap.vguadalupe/controlies/init/registro/actualizalogpuppet 
+         [master] 
+         ....
 		
   **Precaución**: cambiar ldap.vguadalupe por el dominio que corresponda a tu centro.
 
+* Instalar los modulos puppet descargados en el paso 1, dentro de /etc/puppet/modules. Debe quedar /etc/puppet/modules/ con los tres directorios siguientes:
+
+            /etc/puppet/modules/instala_controlies
+            /etc/puppet/modules/actualizaciones_controlies
+            /etc/puppet/modules/controlies_borrar_antiguos
+
+* Añadir los paquetes curl y controlies-client a los siguientes mayhave:
+
+            /etc/puppet/files/ltsp-squeeze/mayhave.ltspsqueeze
+            /etc/puppet/files/mayhave.portatil
+
+* Reiniciar puppet (recordemos ya que se ejecuta mediante passenger, hay que reiniciar apache):
+
+            /etc/init.d/apache2 restart
+
 
 ### 4. Servidor puppet para workstations.
+
+En el caso de que tengamos un servidor puppet independiente en un tercer servidor para los workstations del centro, hay que repetir sobre dicho servidor las acciones realizadas en el paso 3.
+
+* Añadir en /etc/puppet/puppet.conf las siguientes líneas:
+
+         [main] 
+         ....... 
+         reports=store,http 
+         reporturl=http://ldap.vguadalupe/controlies/init/registro/actualizalogpuppet 
+         [master] 
+         ....
+		
+  **Precaución**: cambiar ldap.vguadalupe por el dominio que corresponda a tu centro.
+
+* Instalar los modulos puppet descargados en el paso 1, dentro de /etc/puppet/modules. Debe quedar /etc/puppet/modules/ con los tres directorios siguientes:
+
+            /etc/puppet/modules/instala_controlies
+            /etc/puppet/modules/actualizaciones_controlies
+            /etc/puppet/modules/controlies_borrar_antiguos
+
+* Añadir los paquetes curl y controlies-client al mayhave que controle el pkgsync de los workstations, si lo hubiere:
+
+            /etc/puppet/.....mayhave workstations.....
+
+* Reiniciar puppet (recordemos ya que se ejecuta mediante passenger, hay que reiniciar apache):
+
+            /etc/init.d/apache2 restart
+

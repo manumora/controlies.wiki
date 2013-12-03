@@ -87,7 +87,7 @@ En el caso de que tengamos un servidor puppet independiente en un tercer servido
 
 ### 6. Actualizaciones. 
 
-* En caso de que haya alguna nueva versión tanto de la parte servidora como de la parte cliente hay que proceder a descargarla tal como se indica en el paso 1. 
+* En caso de que haya alguna nueva versión tanto de la parte servidora como de la parte cliente hay que proceder a descargarla(s) tal como se indica en el paso 1. 
 * Si es de la parte servidora, se instala en el servidor ldap el nuevo paquete descargado:
 
 		dpkg -i controlies_X.Y.Z-N_all.deb
@@ -103,8 +103,6 @@ En el caso de que tengamos un servidor puppet independiente en un tercer servido
             /etc/puppet/modules/actualizaciones_controlies
             /etc/puppet/modules/controlies_borrar_antiguos
 
-  Después solo queda esperar que los clientes vayan actualizandose automáticamente.
+  Después solo queda esperar que los clientes vayan actualizándose automáticamente.
 
 * En el caso de que haya instrucciones adicionales de configuración, se seguirán dichas instrucciones.
-
-

@@ -84,3 +84,7 @@ En el caso de que tengamos un servidor puppet independiente en un tercer servido
 * Entrar en las siguientes opciones de menú:
     * Gestión/Configuración: verificar que se puede configurar entre otras cosas una cuenta de correo para el envío de alertas.
     * Base de Datos/Seguimiento/Seguimiento de usuarios, maquinas, thinclients e impresión. Ver que se puede entrar en las opciones y que aparecen los grid vacíos.
+
+### 6. Actualizaciones. 
+
+En caso de que haya alguna nueva versión tanto de la parte servidora como de la parte cliente....

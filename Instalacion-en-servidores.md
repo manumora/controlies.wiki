@@ -97,7 +97,7 @@ En el caso de que tengamos un servidor puppet independiente en un tercer servido
 
 		/etc/init.d/apache2 restart
 
-*Si es de la parte cliente, se instalan en el servidor o servidores puppet las tareas puppet actualizadas, en la ruta /etc/puppet/modules, sobre los directorios:
+* Si es de la parte cliente, se instalan en el servidor o servidores puppet las tareas puppet actualizadas, en la ruta /etc/puppet/modules, sobre los directorios:
 
             /etc/puppet/modules/instala_controlies
             /etc/puppet/modules/actualizaciones_controlies
@@ -105,6 +105,6 @@ En el caso de que tengamos un servidor puppet independiente en un tercer servido
 
   Después solo queda esperar que los clientes vayan actualizandose automáticamente.
 
-*En el caso de que haya instrucciones adicionales de configuración, se seguirán dichas instrucciones.
+* En el caso de que haya instrucciones adicionales de configuración, se seguirán dichas instrucciones.
 
 

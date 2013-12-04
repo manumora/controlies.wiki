@@ -1,6 +1,8 @@
 ### 1. Instalación en clientes.
 
-* Para instalar en servidores de aula, thinclients y portátiles, añadir en las siguientes clases específicas: 
+Dependiendo del tipo de cliente:
+
+1) Para instalar en servidores de aula, thinclients y portátiles, añadir en las siguientes clases específicas: 
 
 	/etc/puppet/manifests/classes/especifica-miniportatil-2011.pp
 	/etc/puppet/manifests/classes/clase-especifica-squeeze.pp
@@ -14,7 +16,7 @@
 
        include “controlies_borrar_antiguos”
 
-* Para instalar en workstations, añadir:
+2) Para instalar en workstations, añadir:
 
        include “instala_controlies” 
        include “actualizaciones_controlies” 
@@ -39,7 +41,7 @@
 
 * En caso de impresoras especialmente complejas (que admitan impresión por doble cara, formatos A3, etc) es conveniente hacer pruebas (imprimiendo a doble cara, con varias copias, con acabado intercalado, etc) para verificar que se lleva bien la contabilidad. Tea4cups se limita a recoger la información que la pasa el driver CUPS para la impresora y enviarlo a controlies. Si el driver envía datos incorrectos (y es mas frecuente de lo que parece) la contabilidad será errónea. En ese caso la mejor solución es probar con driver. En nuestra experiencia los drivers de OpenPrinting suelen dar mejores resultados en ese aspecto.
 
-### 3. Otras configuraciones para afinar.
+### 3. Otras configuraciones sobre los clientes.
 
 * Los equipos envían un informe del estado del pkgsync y el puppet cada 57 minutos. Esta periodicidad se puede cambiar manualmente para un equipo concreto en el /etc/crontab del equipo, modificando:
 

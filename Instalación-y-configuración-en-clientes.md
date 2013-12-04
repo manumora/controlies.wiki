@@ -39,7 +39,7 @@ Dependiendo del tipo de cliente:
 
 * Hay que tener cuidado con una cosa: si ponemos el filtro tea4cups en varias colas de impresión         conectadas en cascada a la misma impresora, en la contabilidad los trabajos apareceran  repetidos. El caso tipico es una impresora usb conectada a un PC y compartida hacia otros  PC. En ese caso el filtro tea4cups debe ponerse solamente en el PC conectado fisicamente a la impresora, no en todos los demás.
 
-* En caso de impresoras especialmente complejas (que admitan impresión por doble cara, formatos A3, etc) es conveniente hacer pruebas (imprimiendo a doble cara, con varias copias, con acabado intercalado, etc) para verificar que se lleva bien la contabilidad. Tea4cups se limita a recoger la información que la pasa el driver CUPS para la impresora y enviarlo a controlies. Si el driver envía datos incorrectos (y es mas frecuente de lo que parece) la contabilidad será errónea. En ese caso la mejor solución es probar con driver. En nuestra experiencia los drivers de OpenPrinting suelen dar mejores resultados en ese aspecto.
+* En caso de impresoras especialmente complejas (que admitan impresión por doble cara, formatos A3, etc) es conveniente hacer pruebas (imprimiendo a doble cara, con varias copias, con acabado intercalado, etc) para verificar que se lleva bien la contabilidad. Tea4cups se limita a recoger la información que la pasa el driver CUPS para la impresora y enviarlo a controlies. Si el driver envía datos incorrectos (y es mas frecuente de lo que parece) la contabilidad será errónea. En ese caso la mejor solución es probar con otro driver distinto. En nuestra experiencia los drivers de OpenPrinting suelen dar mejores resultados en ese aspecto.
 
 ### 3. Otras configuraciones sobre los clientes.
 

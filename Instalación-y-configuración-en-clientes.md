@@ -47,7 +47,7 @@ Dependiendo del tipo de cliente:
 
            */57 * * * * root /usr/share/controlies-client/seguimiento_equipo 
 
-* Los thinclients tienen configurado un encendido general de revisión todas las mañanas a las 8:15. Esto puede cambiarse en el servidor NFS, en:
+* Desde los servidores de aula hay configurado un encendido general automático de revisión de los thinclients todas las mañanas a las 8:15. Esto puede cambiarse en el servidor NFS, en:
 
            /etc/puppet/modules/actualizaciones_controlies/manifests/init.pp
 

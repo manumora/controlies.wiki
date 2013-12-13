@@ -90,13 +90,19 @@ Este programa ha sido desarrollado por Jerome Alet (http://www.pykota.com/softwa
 
 	exit 0
 
-Esto lo que hace es guardar un registro de lo enviado a controlies en el fichero /tmp/logprinter.log. Adicionalmente, cada trabajo de impresión tiene un identificador numérico llamado JOBID. Con este identificador se crea una copia del fichero de impresión en bruto llamado /tmp/<JOBID>.prn por cada trabajo enviado a controles.
+Esto lo que hace es que a partir de ese momento se guardará un registro de lo enviado a controlies en el fichero local /tmp/logprinter.log. Adicionalmente, cada trabajo de impresión tiene un identificador numérico llamado JOBID. Con este identificador se crea una copia del fichero de impresión en bruto llamado /tmp/JOBID.prn (siendo JOBID un número) por cada trabajo enviado a controlies.
 
-Para depurar nos será suficiente con tener una copia de /tmp/logprinter.log y una copia del fichero /tmp/<JOBID>.prn. Si hacemos para un trabajo cualquiera:
+Para depurar nos será suficiente con tener una copia de /tmp/logprinter.log y una copia del fichero /tmp/JOBID.prn. Si hacemos para un trabajo cualquiera:
 
-        pkpkgcounter /tmp/<JOBID>.prn
+        pkpkgcounter /tmp/JOBID.prn
 
-Nos saldrá el número de páginas que ha calculado pkpgcounter. Asi podremos saber si se corresponde o no con el número de páginas que tenía el trabajo original.
+Nos saldrá en pantalla el número de páginas que ha calculado pkpgcounter. Así podremos saber si se corresponde o no con el número de páginas que tenía el trabajo original.
+
+Por curiosidad, a veces también podemos visualizar el contenido del fichero en bruto, pero eso dependerá de en que formato se encuentre. Hay visualizadores para ficheros formatos PS, PCL, etc, pero tendremos primero que intentar averiguar el formato con:
+
+        file /tmp/JOBID.prn
+
+Y luego buscaremos en Internet si hay un visualizador para dicho tipo de ficheros.
 
 Con esta información ya podremos empezar a depurar el fallo.
 

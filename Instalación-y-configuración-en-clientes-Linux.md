@@ -1,4 +1,4 @@
-### 1. Instalación en clientes.
+## 1. Instalación en clientes.
 
 Dependiendo del tipo de cliente:
 
@@ -24,7 +24,7 @@ Dependiendo del tipo de cliente:
 
   En la clase correspondiente para workstations, que puede estar en el servidor puppet principal o en el servidor puppet específico de workstations, según tengamos configurado el centro.
 
-### 2. Configuración del seguimiento de trabajos de impresión.
+## 2. Configuración del seguimiento de trabajos de impresión.
 
 * Las impresoras no se controlan por defecto, hay que configurar a mano las que queremos monitorizar. Para ello ir a la máquina donde queremos controlar la impresora y editar el fichero:
 
@@ -41,7 +41,44 @@ Dependiendo del tipo de cliente:
 
 * En caso de impresoras especialmente complejas (que admitan impresión por doble cara, formatos A3, etc) es conveniente hacer pruebas (imprimiendo a doble cara, con varias copias, con acabado intercalado, etc) para verificar que se lleva bien la contabilidad. Tea4cups se limita a recoger la información que la pasa el driver CUPS para la impresora y enviarlo a controlies. Si el driver envía datos incorrectos (y es mas frecuente de lo que parece) la contabilidad será errónea. En ese caso la mejor solución es probar con otro driver distinto. En nuestra experiencia los drivers de OpenPrinting suelen dar mejores resultados en ese aspecto.
 
-### 3. Otras configuraciones sobre los clientes.
+## 3. Problemas en el seguimiento de impresión.
+
+Dado el gran número de impresoras disponibles en el mercado y la variedad de drivers para ellas, es posible que el recuento de impresión no sea correcto. Esto se detectará cuando al registrar un trabajo de impresión este aparece con un número incorrecto (incluso disparatado) de páginas o de copias.
+
+Es importante cuando sucede esto acotar cuando se produce el problema: si sucede siempre o si sucede con una configuración especial de impresión, por ejemplo al elegir múltiples copias, doble cara, algun tipo de intercalado, etc. Esto nos ayudará al rastreo del origen.
+
+### 3.1. Fundamentos del seguimiento de impresión.
+
+El funcionamiento del registro de impresión es el siguiente:
+
+* Un programa envía un trabajo de impresión al CUPS
+
+* El CUPS pasa al driver el trabajo de impresión y éste genera el fichero en bruto que será enviado a la impresora. Este fichero está en "lenguaje de impresión" que comprende directamente la impresora, como PCL, PS (postscript), PJL o una infinidad de lenguajes y sublenguajes.
+
+* El CUPS llama al filtro tea4cups pasándole el trabajo en bruto, el nombre del fichero, el PC, el usuario, el nº de copias, etc. Ojo: el nº de páginas del documento no es calculado por el cups.
+
+* El tea4cups recopila estos datos y se los pasa al script /usr/share/controlies-client/seguimiento_impresion. Este script recoge todo, calcula el nº de páginas llamando al programa pkpgcounter con el fichero en bruto y envia los datos a controles.
+
+De esto se deduce que:
+
+* Si el nº de copias es incorrecto, seguramente el fallo sea del driver de impresión. 
+
+* Si el nº de páginas es incorrecto, seguramente el fallo sea de pkpgcounter, que no es capaz de procesar el fichero en bruto generado por el driver. También podría ser del driver, que genera un fichero en bruto no estándar.
+
+### 3.2. Problemas con el driver.
+
+En el caso de que sospechemos que el problema es el driver, habría que configurar de nuevo la impresora con otro driver. Puede ser que el sistema operativo nos ofrezca varios drivers alternativos, en cuyo caso habría que probarlos.
+
+Otra fuente de drivers bastante actualizada es la página http://www.openprinting.org/printers
+
+### 3.3. Fundamentos del seguimiento de impresión.
+
+
+
+
+
+
+### 4. Otras configuraciones sobre los clientes.
 
 * Los equipos envían un informe del estado del pkgsync y el puppet cada 57 minutos. Esta periodicidad se puede cambiar manualmente para un equipo concreto en el /etc/crontab del equipo, modificando:
 

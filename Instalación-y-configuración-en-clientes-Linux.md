@@ -69,14 +69,36 @@ De esto se deduce que:
 
 En el caso de que sospechemos que el problema es el driver, habría que configurar de nuevo la impresora con otro driver. Puede ser que el sistema operativo nos ofrezca varios drivers alternativos, en cuyo caso habría que probarlos.
 
-Otra fuente de drivers bastante actualizada es la página http://www.openprinting.org/printers
+Otra fuente de drivers es la página http://www.openprinting.org/printers, en ella están casi todos los drivers conocidos y actualizados para todas las impresoras soportadas por CUPS, salvo alguna excepción.
 
-### 3.3. Fundamentos del seguimiento de impresión.
+### 3.3. Problemas con el pkpgcounter.
 
+Este programa ha sido desarrollado por Jerome Alet (http://www.pykota.com/software/pkpgcounter/), que siempre se presta a colaborar cuando hay problemas. Lo primero que tenemos que hacer es obtener el fichero bruto de la impresión que nos causa problemas. Para ello hay que editar el script /usr/share/controlies-client y añadir las siguientes lineas::
 
+	#!/bin/bash
+	......
+	.......
 
+	fecha=$(date +"%F %H:%M:%S")
+	echo  "$fecha -> $TEAPRINTERNAME $TEAJOBID $TEATITLE $TEAUSERNAME $equipo $paginas $TEACOPIES" >> /tmp/logprinter.log
+	cat "$TEADATAFILE" > /tmp/$TEAJOBID.prn
 
+	peticion="http://ldap.$dominio/controlies/init/registro/actualizalogprinter?impresora=$TEAPRINTERNAME&jobid=$TEAJOBID&usuario=$TEAUSERNAME&host=$equipo&trabajo=$TEATITLE&paginas=$paginas&copias=$TEACOPIES&tamanio=$TEAJOBSIZE"
+	actualiza=$(wget -q -O - $peticion 2>/dev/null)
 
+	echo "Resultado: $actualiza" >> /tmp/logprinter.log
+
+	exit 0
+
+Esto lo que hace es guardar un registro de lo enviado a controlies en el fichero /tmp/logprinter.log. Adicionalmente, cada trabajo de impresión tiene un identificador numérico llamado JOBID. Con este identificador se crea una copia del fichero de impresión en bruto llamado /tmp/<JOBID>.prn por cada trabajo enviado a controles.
+
+Para depurar nos será suficiente con tener una copia de /tmp/logprinter.log y una copia del fichero /tmp/<JOBID>.prn. Si hacemos para un trabajo cualquiera:
+
+        pkpkgcounter /tmp/<JOBID>.prn
+
+Nos saldrá el número de páginas que ha calculado pkpgcounter. Asi podremos saber si se corresponde o no con el número de páginas que tenía el trabajo original.
+
+Con esta información ya podremos empezar a depurar el fallo.
 
 ### 4. Otras configuraciones sobre los clientes.
 

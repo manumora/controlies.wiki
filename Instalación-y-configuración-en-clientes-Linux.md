@@ -41,6 +41,8 @@ Dependiendo del tipo de cliente:
 
 * En caso de impresoras especialmente complejas (que admitan impresión por doble cara, formatos A3, etc) es conveniente hacer pruebas (imprimiendo a doble cara, con varias copias, con acabado intercalado, etc) para verificar que se lleva bien la contabilidad. Tea4cups se limita a recoger la información que la pasa el driver CUPS para la impresora y enviarlo a controlies. Si el driver envía datos incorrectos (y es mas frecuente de lo que parece) la contabilidad será errónea. En ese caso la mejor solución es probar con otro driver distinto. En nuestra experiencia los drivers de OpenPrinting suelen dar mejores resultados en ese aspecto.
 
+* Tea4cups utiliza internamente el comando pkpgcounter (que analiza el fichero raw generado como salida del driver antes de ser enviado a la impresora) para determinar el número de páginas del trabajo impreso. Desafortunadamente, hay drivers para los que pkpgcounter no funciona, ya que usan un formato de fichero raw no estándar, propietario o desconocido. Un ejemplo esto son las impresoras de inyección Lexmark Z60X. En ese caso el número de páginas siempre resultará 0 y solo podremos hacer, como mucho, un seguimiento de los trabajos impresos, pero no de su extensión en páginas.
+
 ## 3. Problemas en el seguimiento de impresión.
 
 Dado el gran número de impresoras disponibles en el mercado y la variedad de drivers para ellas, es posible que el recuento de impresión no sea correcto. Esto se detectará cuando al registrar un trabajo de impresión este aparece con un número incorrecto (incluso disparatado) de páginas o de copias.

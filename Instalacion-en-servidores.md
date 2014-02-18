@@ -16,6 +16,8 @@
 		dpkg -i controlies_X.Y.Z-N_all.deb
 		apt-get -f install
 
+* Confirmar que en /etc/pkgsync/mayhave tenemos el paquete "python-yaml"
+
 * Reiniciar apache2:
 
 		/etc/init.d/apache2 restart

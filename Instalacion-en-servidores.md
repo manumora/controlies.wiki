@@ -3,7 +3,7 @@
 * Bajar el fichero controlies_X.Y.Z-N_all.deb desde https://github.com/manumora/controlies/tree/master/packages 
 * Bajar las [tres tareas puppet](https://github.com/manumora/controlies/wiki/Tareas-puppet) desde https://github.com/manumora/controlies/tree/master/puppet.
 
-Nota: para descargar desde el navegador web ficheros alojados en github hay que pulsar el botón "Raw" que aparece a la derecha. Eso nos descargará el fichero en formato binario.
+Nota: para descargar desde el navegador web ficheros alojados en github hay que pulsar sobre el nombre del fichero y luego sobre la opción "Raw". Eso nos descargará el fichero en formato binario.
 
 ###  2. Servidor ldap.
 

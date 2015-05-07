@@ -54,9 +54,10 @@ Nota: para descargar desde el navegador web ficheros alojados en github hay que 
 
 * Si hemos dado de alta mediante controlies portátiles para profesores, estos se insertan en el netgroup de ldap laptop-hosts. Para que estos portátiles puedan montar sus homes por NFS es necesario editar el /etc/exports que tenemos y quedarlo:
 
-            /home    @ltsp-server-hosts(rw,async,no_subtree_check) @workstation-hosts(rw,async,no_subtree_check,insecure) @server-hosts(rw,async,no_subtree_check) @laptop-hosts(rw,async,no_subtree_check)
+    home    @ltsp-server-hosts(rw,async,no_subtree_check) @workstation-hosts(rw,async,no_subtree_check,insecure) @server-hosts(rw,async,no_subtree_check) @laptop-hosts(rw,async,no_subtree_check)
 
-  Nótese que hemos añadido @laptop-hosts(rw,async,no_subtree_check) a la configuración normal.
+  Nótese que hemos añadido @laptop-hosts(rw,async,no_subtree_check) a la configuración que tenemos por defecto.
+
 ### 4. Servidor puppet para workstations.
 
 En el caso de que tengamos un servidor puppet independiente en un tercer servidor para los workstations del centro, hay que repetir sobre dicho servidor las acciones realizadas en el paso 3.

@@ -2,12 +2,12 @@
 
 Dependiendo del tipo de cliente:
 
-1) Para instalar en servidores de aula, workstations, thinclients y portátiles, añadir en las clases específicas de puppet correspondientes a nuestros grupos de máquinas los includes a las clases:
+1) Para instalar en servidores de aula, thinclients y portátiles, añadir en las clases específicas de puppet correspondientes a nuestros grupos de máquinas los includes a las clases:
 
        include “instala_controlies” 
        include “actualizaciones_controlies” 
 
-  En el caso de que hayamos estádo probando las versiones anteriores de controlies liberadas el  pasado verano, también habria que incluir la clase que hace limpieza de scripts de dichas versiones:
+  En el caso de que hayamos estado probando las versiones anteriores de controlies liberadas en las primeras versiones (que no usaban paquetes .deb para instalarse), también habria que incluir la clase que hace limpieza de scripts de dichas versiones:
 
        include “controlies_borrar_antiguos”
 

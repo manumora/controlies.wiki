@@ -43,10 +43,7 @@ Nota: para descargar desde el navegador web ficheros alojados en github hay que 
             /etc/puppet/modules/actualizaciones_controlies
             /etc/puppet/modules/controlies_borrar_antiguos
 
-* Añadir los paquetes curl y controlies-client a los siguientes mayhave:
-
-            /etc/puppet/files/ltsp-squeeze/mayhave.ltspsqueeze
-            /etc/puppet/files/mayhave.portatil
+* Añadir los paquetes curl (en todos), controlies-client (en portatiles y workstations) y controlies-ltspserver (en servidores de aula) en los mayhave de pkgsync correspondientes a cada tipo de máquina. Normamente estos mayhaves están distribuidos por una tarea puppet desde el servidor nfs del centro.
 
 * Reiniciar puppet (recordemos ya que se ejecuta mediante passenger, hay que reiniciar apache):
 

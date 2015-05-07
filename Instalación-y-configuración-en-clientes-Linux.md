@@ -2,12 +2,7 @@
 
 Dependiendo del tipo de cliente:
 
-1) Para instalar en servidores de aula, thinclients y portátiles, añadir en las siguientes clases específicas: 
-
-	/etc/puppet/manifests/classes/especifica-miniportatil-2011.pp
-	/etc/puppet/manifests/classes/clase-especifica-squeeze.pp
-
-  los includes a las clases:
+1) Para instalar en servidores de aula, workstations, thinclients y portátiles, añadir en las clases específicas de puppet correspondientes a nuestros grupos de máquinas los includes a las clases:
 
        include “instala_controlies” 
        include “actualizaciones_controlies” 

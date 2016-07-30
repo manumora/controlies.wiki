@@ -1,3 +1,3 @@
 * instala_controlies: realiza la instalación de los paquetes .deb en los clients y thinclients
-* actualizaciones_controlies: es opcional según el centro. Realiza una configuración adicional de ficheros, como por ejemplo el encendido automático de thinclients para su autorevisión.
+* ~~actualizaciones_controlies: es opcional según el centro. Realiza una configuración adicional de ficheros, como por ejemplo el encendido automático de thinclients para su autorevisión.~~ <-- desde la version 0.7.0-6 no existe, se ha fusionado con instala_controlies.
 * controlies_borrar_antiguos: hace limpieza de ficheros y scripts de versiones previas de controlies (para los betatesters). Si se pone en un centro donde no se haya probado nada de controlies antes no tiene ningún efecto.

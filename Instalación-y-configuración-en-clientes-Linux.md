@@ -5,7 +5,7 @@ Dependiendo del tipo de cliente:
 1) Para instalar en servidores de aula, thinclients y portátiles, añadir en las clases específicas de puppet correspondientes a nuestros grupos de máquinas los includes a las clases:
 
        include “instala_controlies” 
-       include “actualizaciones_controlies” 
+       ~~include “actualizaciones_controlies”~~  <--Obsoleto, ya no existe desde la versión 0.7.0-6
 
   En el caso de que hayamos estado probando las versiones anteriores de controlies liberadas en las primeras versiones (que no usaban paquetes .deb para instalarse), también habria que incluir la clase que hace limpieza de scripts de dichas versiones:
 
@@ -14,7 +14,7 @@ Dependiendo del tipo de cliente:
 2) Para instalar en workstations, añadir:
 
        include “instala_controlies” 
-       include “actualizaciones_controlies” 
+       ~~include “actualizaciones_controlies”~~  <--Obsoleto, ya no existe desde la versión 0.7.0-6
        include “controlies_borrar_antiguos” (si fuera necesario)
 
   En la clase correspondiente para workstations, que puede estar en el servidor puppet principal o en el servidor puppet específico de workstations, según tengamos configurado el centro.
@@ -111,7 +111,8 @@ Con esta información ya podremos empezar a depurar el fallo.
 
 * Desde los servidores de aula hay configurado un encendido general automático de revisión de los thinclients todas las mañanas a las 8:15. Esto puede cambiarse en el servidor NFS, en:
 
-           /etc/puppet/modules/actualizaciones_controlies/manifests/init.pp
+           ~~/etc/puppet/modules/actualizaciones_controlies/manifests/init.pp~~
+                          <--Obsoleto, desde la versión 0.7.0-6 seria ../instala_controlies/manifests/init.pp
 
   cambiando la regla cron para poner la hora (o las horas) que queramos:
 

@@ -1,25 +1,43 @@
 ## 1. Instalación en clientes.
 
-Dependiendo del tipo de cliente:
-
-1) Para instalar en servidores de aula, thinclients y portátiles, añadir en las clases específicas de puppet correspondientes a nuestros grupos de máquinas los includes a las clases:
+Para instalar los clientes añadir en las clases específicas de puppet correspondientes a nuestros grupos de máquinas los includes siguientes:
 
        include “instala_controlies” 
        include “actualizaciones_controlies”  <--Obsoleto, ya no existe desde la versión 0.7.0-6
 
-  En el caso de que hayamos estado probando las versiones anteriores de controlies liberadas en las primeras versiones (que no usaban paquetes .deb para instalarse), también habria que incluir la clase que hace limpieza de scripts de dichas versiones:
+En el caso de Xubuntu 14 el fichero sería: /etc/puppet/manifests/classes/xubuntu/especifica-xubuntu-linex-2015.pp
 
-       include “controlies_borrar_antiguos”
+Como lo normal es empezar probando en un conjunto restringido de máquinas y luego desplegarlo en todo el centro si todo va bien se recomienda usar un case de tipo:
 
-2) Para instalar en workstations, añadir:
+       case $hostname {
+              "a02-pro","a32a-pro","depleng-o01": {
+                     include "instala_controlies"
+              }
+              default: {
+              }
+       }
 
-       include “instala_controlies” 
-       include “actualizaciones_controlies”  <--Obsoleto, ya no existe desde la versión 0.7.0-6
-       include “controlies_borrar_antiguos” (si fuera necesario)
+## 2. Aulas con thinclients.
 
-  En la clase correspondiente para workstations, que puede estar en el servidor puppet principal o en el servidor puppet específico de workstations, según tengamos configurado el centro.
+La tarea puppet instala_controlies instala el paquete debian controlies-client en la mayoría los equipos excepuando las aulas que todavía mantengamos con thinclients, en las cuales debe instalarse el paquete controlies-ltspserver.
 
-## 2. Configuración del seguimiento de trabajos de impresión.
+La forma de avisar a instala_controlies de que el aula tiene thinclients es poniendo en /etc/escuela2.0
+
+     is_ltsp=true
+
+Adicionalmente, debemos asegurarnos de que la imagen de los thinclients tienen bien configurada la resolución de nombres correspondiente a nuestro IES, ya que por defecto no viene configurada. Esto podemos hacerlo mirando                  /opt/ltsp/i386/etc/resolv.conf y confirmando los valores correctos en:
+
+      nameserver 172.X.Y.Z
+      search tudominio
+
+Otra opcion (no probada) es editar /opt/ltsp/i386/etc/lts.conf y definir los valores:
+
+      DNS_SERVER=172.X.Y.Z 
+      SEARCH_DOMAIN=tudominio
+
+En ambos casos no olvidemos regenerar luego la imagen de los thinclients.
+
+## 3. Configuración del seguimiento de trabajos de impresión.
 
 * Las impresoras no se controlan por defecto, hay que configurar a mano las que queremos monitorizar. Para ello ir a la máquina donde queremos controlar la impresora y editar el fichero:
 
@@ -38,13 +56,13 @@ Dependiendo del tipo de cliente:
 
 * Tea4cups utiliza internamente el comando pkpgcounter (que analiza el fichero raw generado como salida del driver antes de ser enviado a la impresora) para determinar el número de páginas del trabajo impreso. Desafortunadamente, hay drivers para los que pkpgcounter no funciona, ya que usan un formato de fichero raw no estándar, propietario o desconocido. Un ejemplo esto son las impresoras de inyección Lexmark Z60X. En ese caso el número de páginas siempre resultará 0 y solo podremos hacer, como mucho, un seguimiento de los trabajos impresos, pero no de su extensión en páginas.
 
-## 3. Problemas en el seguimiento de impresión.
+## 4. Problemas en el seguimiento de impresión.
 
 Dado el gran número de impresoras disponibles en el mercado y la variedad de drivers para ellas, es posible que el recuento de impresión no sea correcto. Esto se detectará cuando al registrar un trabajo de impresión este aparece con un número incorrecto (incluso disparatado) de páginas o de copias.
 
 Es importante cuando sucede esto acotar cuando se produce el problema: si sucede siempre o si sucede con una configuración especial de impresión, por ejemplo al elegir múltiples copias, doble cara, algun tipo de intercalado, etc. Esto nos ayudará al rastreo del origen.
 
-### 3.1. Fundamentos del seguimiento de impresión.
+### 4.1. Fundamentos del seguimiento de impresión.
 
 El funcionamiento del registro de impresión es el siguiente:
 
@@ -62,13 +80,13 @@ De esto se deduce que:
 
 * Si el nº de páginas es incorrecto, seguramente el fallo sea de pkpgcounter, que no es capaz de procesar el fichero en bruto generado por el driver. También podría ser del driver, que genera un fichero en bruto no estándar.
 
-### 3.2. Problemas con el driver.
+### 4.2. Problemas con el driver.
 
 En el caso de que sospechemos que el problema es el driver, habría que configurar de nuevo la impresora con otro driver. Puede ser que el sistema operativo nos ofrezca varios drivers alternativos, en cuyo caso habría que probarlos.
 
 Otra fuente de drivers es la página http://www.openprinting.org/printers, en ella están casi todos los drivers conocidos y actualizados para todas las impresoras soportadas por CUPS, salvo alguna excepción.
 
-### 3.3. Problemas con el pkpgcounter.
+### 4.3. Problemas con el pkpgcounter.
 
 Este programa ha sido desarrollado por Jerome Alet (http://www.pykota.com/software/pkpgcounter/), que siempre se presta a colaborar cuando hay problemas. Lo primero que tenemos que hacer es obtener el fichero bruto de la impresión que nos causa problemas. Para ello hay que editar el script /usr/share/controlies-client y añadir las siguientes lineas::
 
@@ -103,7 +121,7 @@ Y luego buscaremos en Internet si hay un visualizador para dicho tipo de fichero
 
 Con esta información ya podremos empezar a depurar el fallo.
 
-### 4. Otras configuraciones sobre los clientes.
+### 5. Otras configuraciones sobre los clientes.
 
 * Los equipos envían un informe del estado del pkgsync y el puppet cada 57 minutos. Esta periodicidad se puede cambiar manualmente para un equipo concreto en el /etc/crontab del equipo, modificando:
 

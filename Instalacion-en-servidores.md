@@ -51,8 +51,8 @@ Desde que recibimos el nuevo servidor, los servicios ldap, puppet y nfs están e
 * Instalar los modulos puppet descargados en el paso 1, dentro de /etc/puppet/modules. Debe quedar /etc/puppet/modules/ con los tres directorios siguientes:
 
             /etc/puppet/modules/instala_controlies
-             ~~/etc/puppet/modules/actualizaciones_controlies~~       <---Obsoleto, ya no existe
-             ~~/etc/puppet/modules/controlies_borrar_antiguos~~       <---Obsoleto, ya no existe
+             */etc/puppet/modules/actualizaciones_controlies*       <---Obsoleto, ya no existe
+             */etc/puppet/modules/controlies_borrar_antiguos*       <---Obsoleto, ya no existe
 
 * En los mayhave correspondientes, añadir los paquetes curl (en todos), controlies-ltspserver (en los servidores de aula con thinclients) y controlies-client (en el resto). Normamente estos mayhaves están distribuidos por una tarea puppet desde el servidor nfs del centro, en la ruta /etc/puppet/files/xubuntu...
 
@@ -66,9 +66,12 @@ Desde que recibimos el nuevo servidor, los servicios ldap, puppet y nfs están e
 
   Nótese que hemos añadido @laptop-hosts(rw,async,no_subtree_check) a la configuración que tenemos por defecto.
 
-### 5. Verificación de que funciona.
+### 3. Verificación de correcto funcionamiento.
 
-* Entrar en controlies a través de la interfaz web, como se ha hecho siempre.
+* Entrar en controlies a través de la interfaz web, como se ha hecho siempre. Si da error de credenciales al entrar puede ser debido a que el paquete controlies del servidor viene configurado para **LDAP Seguro**. Si no lo tenemos seguro nos dará error de validación al entrar en http:/ldap/controlies:
+
+En ese caso ha que editar el fichero servidor:/var/web2py/applications/controlies/models/db.py y comentar la línea 95 y descomentar la línea 98. Reiniciar despues apache2.
+
 * Entrar en las siguientes opciones de menú:
 
     * Gestión/Configuración: verificar que se puede configurar entre otras cosas una cuenta de correo para el envío de alertas. Un ejemplo de configuración de correo para usar gmail sería:
@@ -79,7 +82,31 @@ Desde que recibimos el nuevo servidor, los servicios ldap, puppet y nfs están e
 
     * Base de Datos/Seguimiento/Seguimiento de usuarios, maquinas, thinclients e impresión. Ver que se puede entrar en las opciones y que aparecen los grid vacíos.
 
-### 6. Actualizaciones. 
+### 4. Depuración/mantenimiento. 
+
+* Si hay errores en la ejecución de controlies del tipo:
+
+  Internal error
+  Ticket issued: init/172.21.14.102.2018-02-16.08-50-46.f0d6deea-8256-4c84-aa5d-ea2c3a040066
+  
+  Podemos obtener mas información para depurarlos con el enlace [siguiente](http://2tazasdelinux.blogspot.com.es/2016/09/depurar-errores-de-importacion-en.html).
+
+* Si se quiere acceder por la puerta trasera a la BBDD msql donde se almacena todo para consultar o realizar borrados de datos haremos en el servidor:
+
+            apt-get install sqlite3
+            sqlite3 /var/web2py/applications/controlies/databases/controlies.sqlite
+
+Una vez dentro las órdenes básicas son:
+ 
+            .help: todos los comandos
+            .schema: estructura de tablas de la BBDD
+            .quit: salir
+
+Y cualquier SQL soportado por SQLite, por ejemplo: 
+
+            select * from log_printer;
+
+### 5. Actualizaciones. 
 
 * En caso de que haya alguna nueva versión tanto de la parte servidora como de la parte cliente hay que proceder a descargarla(s) tal como se indica en el paso 1. 
 * Si es de la parte servidora, se instala en el servidor ldap el nuevo paquete descargado:

@@ -20,7 +20,7 @@ Desde que recibimos el nuevo servidor, los servicios ldap, puppet y nfs están e
 		dpkg -i controlies_X.Y.Z-N_all.deb
 		apt-get -f install
 
-  Si la instalación da error con /var/www/.ssh borrar ese directorio y reinstalar.
+  Si la instalación da error referente a /var/www/.ssh borrar ese directorio y reinstalar.
 
 * Confirmar que en /etc/pkgsync/mayhave tenemos el paquete "python-yaml"
 
@@ -80,7 +80,7 @@ Desde que recibimos el nuevo servidor, los servicios ldap, puppet y nfs están e
 
     * Rellenar el cuadrante "Franjas horarias" con las franjas de nuestro IES. No es obligatorio pero mejor tenerlo.
 
-    * Base de Datos/Seguimiento/Seguimiento de usuarios, maquinas, thinclients e impresión. Ver que se puede entrar en las opciones y que aparecen los grid vacíos.
+    * Base de Datos/Seguimiento/Seguimiento de usuarios, maquinas, thinclients e impresión. Ver que se puede entrar en las opciones y que aparecen los grid.
 
 ### 4. Depuración/mantenimiento. 
 
@@ -96,13 +96,13 @@ Desde que recibimos el nuevo servidor, los servicios ldap, puppet y nfs están e
             apt-get install sqlite3
             sqlite3 /var/web2py/applications/controlies/databases/controlies.sqlite
 
-Una vez dentro las órdenes básicas son:
+  Una vez dentro las órdenes básicas son:
  
             .help: todos los comandos
             .schema: estructura de tablas de la BBDD
             .quit: salir
 
-Y cualquier SQL soportado por SQLite, por ejemplo: 
+  Y cualquier SQL soportado por SQLite, por ejemplo: 
 
             select * from log_printer;
 
@@ -121,8 +121,8 @@ Y cualquier SQL soportado por SQLite, por ejemplo:
 * Si es de la parte cliente, se instalan en el servidor o servidores puppet las tareas puppet actualizadas, en la ruta /etc/puppet/modules, sobre los directorios:
 
             /etc/puppet/modules/instala_controlies
-            /etc/puppet/modules/actualizaciones_controlies
-            /etc/puppet/modules/controlies_borrar_antiguos
+            /etc/puppet/modules/actualizaciones_controlies  <--obsoleto, ya no existe
+            /etc/puppet/modules/controlies_borrar_antiguos  <--obsoleto, ya no existe
 
   Después solo queda esperar que los clientes vayan actualizándose automáticamente.
 

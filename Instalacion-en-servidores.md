@@ -32,8 +32,8 @@ Desde que recibimos el nuevo servidor, los servicios ldap, puppet y nfs están e
 
          [main] 
          ....... 
-         **reports=store,http 
-         reporturl=http://ldap.<tudominio>/controlies/init/registro/actualizalogpuppet**
+         reports=store,http 
+         reporturl=http://ldap.<tudominio>/controlies/init/registro/actualizalogpuppet
          [master] 
          ....
 		
@@ -41,7 +41,7 @@ Desde que recibimos el nuevo servidor, los servicios ldap, puppet y nfs están e
 
          [main] 
          ....... 
-         **reports=store**
+         reports=store
 
          [master] 
          ....
@@ -51,8 +51,8 @@ Desde que recibimos el nuevo servidor, los servicios ldap, puppet y nfs están e
 * Instalar los modulos puppet descargados en el paso 1, dentro de /etc/puppet/modules. Debe quedar /etc/puppet/modules/ con los tres directorios siguientes:
 
             /etc/puppet/modules/instala_controlies
-             */etc/puppet/modules/actualizaciones_controlies*       <---Obsoleto, ya no existe
-             */etc/puppet/modules/controlies_borrar_antiguos*       <---Obsoleto, ya no existe
+            /etc/puppet/modules/actualizaciones_controlies       <---Obsoleto, ya no existe
+            /etc/puppet/modules/controlies_borrar_antiguos       <---Obsoleto, ya no existe
 
 * En los mayhave correspondientes, añadir los paquetes curl (en todos), controlies-ltspserver (en los servidores de aula con thinclients) y controlies-client (en el resto). Normamente estos mayhaves están distribuidos por una tarea puppet desde el servidor nfs del centro, en la ruta /etc/puppet/files/xubuntu...
 
@@ -70,7 +70,7 @@ Desde que recibimos el nuevo servidor, los servicios ldap, puppet y nfs están e
 
 * Entrar en controlies a través de la interfaz web, como se ha hecho siempre. Si da error de credenciales al entrar puede ser debido a que el paquete controlies del servidor viene configurado para **LDAP Seguro**. Si no lo tenemos seguro nos dará error de validación al entrar en http:/ldap/controlies:
 
-En ese caso ha que editar el fichero servidor:/var/web2py/applications/controlies/models/db.py y comentar la línea 95 y descomentar la línea 98. Reiniciar despues apache2.
+  En ese caso ha que editar el fichero servidor:/var/web2py/applications/controlies/models/db.py y comentar la línea 95 y descomentar la línea 98. Reiniciar despues apache2.
 
 * Entrar en las siguientes opciones de menú:
 
@@ -86,8 +86,8 @@ En ese caso ha que editar el fichero servidor:/var/web2py/applications/controlie
 
 * Si hay errores en la ejecución de controlies del tipo:
 
-  Internal error
-  Ticket issued: init/172.21.14.102.2018-02-16.08-50-46.f0d6deea-8256-4c84-aa5d-ea2c3a040066
+         Internal error
+         Ticket issued: init/172.21.14.102.2018-02-16.08-50-46.f0d6deea-8256-4c84-aa5d-ea2c3a040066
   
   Podemos obtener mas información para depurarlos con el enlace [siguiente](http://2tazasdelinux.blogspot.com.es/2016/09/depurar-errores-de-importacion-en.html).
 

@@ -20,6 +20,8 @@ Desde que recibimos el nuevo servidor, los servicios ldap, puppet y nfs están e
 		dpkg -i controlies_X.Y.Z-N_all.deb
 		apt-get -f install
 
+  Si la instalación da error con /var/www/.ssh borrar ese directorio y reinstalar.
+
 * Confirmar que en /etc/pkgsync/mayhave tenemos el paquete "python-yaml"
 
 * Reiniciar apache2:
@@ -49,8 +51,8 @@ Desde que recibimos el nuevo servidor, los servicios ldap, puppet y nfs están e
 * Instalar los modulos puppet descargados en el paso 1, dentro de /etc/puppet/modules. Debe quedar /etc/puppet/modules/ con los tres directorios siguientes:
 
             /etc/puppet/modules/instala_controlies
-             ~~/etc/puppet/modules/actualizaciones_controlies ~~       <---Obsoleto, ya no existe
-             ~~/etc/puppet/modules/controlies_borrar_antiguos ~~       <---Obsoleto, ya no existe
+             ~~/etc/puppet/modules/actualizaciones_controlies~~       <---Obsoleto, ya no existe
+             ~~/etc/puppet/modules/controlies_borrar_antiguos~~       <---Obsoleto, ya no existe
 
 * En los mayhave correspondientes, añadir los paquetes curl (en todos), controlies-ltspserver (en los servidores de aula con thinclients) y controlies-client (en el resto). Normamente estos mayhaves están distribuidos por una tarea puppet desde el servidor nfs del centro, en la ruta /etc/puppet/files/xubuntu...
 

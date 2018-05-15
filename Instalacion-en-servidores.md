@@ -1,7 +1,7 @@
 ###  1. Descarga del paquete y las tareas puppet. 
 
 * Bajar el fichero controlies_X.Y.Z-N_all.deb desde https://github.com/manumora/controlies/tree/master/packages 
-* Bajar las [tres tareas puppet](https://github.com/manumora/controlies/wiki/Tareas-puppet) desde https://github.com/manumora/controlies/tree/master/puppet.
+* Bajar las [tareas puppet](https://github.com/manumora/controlies/wiki/Tareas-puppet) desde https://github.com/manumora/controlies/tree/master/puppet.
 
 Nota: para descargar desde el navegador web ficheros alojados en github hay que pulsar sobre el nombre del fichero y luego sobre la opción "Raw". Eso nos descargará el fichero en formato binario.
 

@@ -17,6 +17,10 @@ Como lo normal es empezar probando en un conjunto restringido de máquinas y lue
               }
        }
 
+Para que los paquetes no sean quitados por pkgsync no olvidemos poner en los mayhave correspondientes, añadir los paquetes curl (en todos), controlies-ltspserver (en los servidores de aula con thinclients) y controlies-client (en el resto). Normamente estos mayhaves están distribuidos por una tarea puppet desde el servidor nfs del centro, en la ruta /etc/puppet/files/xubuntu... 
+
+Otra opción posible es crear un fichero /etc/pkgsync/mayhave.d/mayhave.controlies o similar en cada pc cliente con los paquetes necesarios.
+
 ## 2. Aulas con thinclients.
 
 La tarea puppet instala_controlies instala el paquete debian controlies-client en la mayoría los equipos excepuando las aulas que todavía mantengamos con thinclients, en las cuales debe instalarse el paquete controlies-ltspserver.

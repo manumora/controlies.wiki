@@ -46,7 +46,7 @@ Desde que recibimos el nuevo servidor, los servicios ldap, puppet y nfs están e
          [master] 
          ....
 
-  Ya que en controlies-0.7.0-7 esa configuración ya no es necesaria.
+  Ya que en controlies-0.7.0-7 y posteriores esa configuración ya no es necesaria.
 
 * Instalar los modulos puppet descargados en el paso 1, dentro de /etc/puppet/modules. Debe quedar /etc/puppet/modules/ con los tres directorios siguientes:
 

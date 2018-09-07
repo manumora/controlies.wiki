@@ -1,11 +1,13 @@
 ## 1. Instalación en clientes.
 
+La versión **0.7.0-8 solo de controlies para clientes solo funciona en Ubuntu 18 Bionic**, no se asegura compatibilidad con Ubuntus anteriores ni con Debian.
+
 Para instalar los clientes añadir en las clases específicas de puppet correspondientes a nuestros grupos de máquinas los includes siguientes:
 
        include “instala_controlies” 
        include “actualizaciones_controlies”  <--Obsoleto, ya no existe desde la versión 0.7.0-6
 
-En el caso de Xubuntu 14 el fichero sería: /etc/puppet/manifests/classes/xubuntu/especifica-xubuntu-linex-2015.pp
+Para Xubuntu 18 el fichero seria: /etc/puppet/manifests/classes/xubuntu1804/especifica-xubuntu-linex-2018.pp 
 
 Como lo normal es empezar probando en un conjunto restringido de máquinas y luego desplegarlo en todo el centro si todo va bien se recomienda usar un case de tipo:
 
@@ -21,13 +23,19 @@ Para que los paquetes no sean quitados por pkgsync no olvidemos poner en los may
 
 Otra opción posible es crear un fichero /etc/pkgsync/mayhave.d/mayhave.controlies o similar en cada pc cliente con los paquetes necesarios.
 
+Una de las dependencias de controlies-client/controlies-ltspserver es el paquete pkpgcounter. Ese paquete ya no existe en Ubuntu Bionic, pero la versión para Ubuntu Artful sigue siendo compatible y podemos descargarla a mano de:
+
+http://mirrors.kernel.org/ubuntu/pool/universe/p/pkpgcounter/pkpgcounter_3.50-7.1_all.deb
+
+En nuestro caso el paquete ha sido metido en el repositorio privado de la red educativa, por lo que dentro de los centros si estará disponible para su instalación con apt-get.
+
 ## 2. Aulas con thinclients.
 
-La tarea puppet instala_controlies instala el paquete debian controlies-client en la mayoría los equipos excepuando las aulas que todavía mantengamos con thinclients, en las cuales debe instalarse el paquete controlies-ltspserver.
+La tarea puppet instala_controlies instala el paquete debian controlies-client en la mayoría los equipos exceptuando las aulas que todavía mantengamos con thinclients, en las cuales debe instalarse el paquete controlies-ltspserver.
 
 La forma de avisar a instala_controlies de que el aula tiene thinclients es poniendo en /etc/escuela2.0
 
-     is_ltsp=true
+     IES_ISLTSP=true
 
 Adicionalmente, debemos asegurarnos de que la imagen de los thinclients tienen bien configurada la resolución de nombres correspondiente a nuestro IES, ya que por defecto no viene configurada. Esto podemos hacerlo mirando                  /opt/ltsp/i386/etc/resolv.conf y confirmando los valores correctos en:
 

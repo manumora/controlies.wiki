@@ -35,7 +35,7 @@ http://mirrors.kernel.org/ubuntu/pool/universe/p/pkpgcounter/pkpgcounter_3.50-7.
 
 En nuestro caso el paquete ha sido metido en el repositorio privado de la red educativa, por lo que dentro de los centros si estará disponible para su instalación con apt-get.
 
-### 1.4. Detección de clientes mediante avahi.
+### 1.4. Permitir la detección de clientes encendidos mediante avahi.
 
 Para que las máquinas cliente encendidas puedan ser visibles en tiempo real dentro del menú Gestión->Equipos debemos asegurarnos de que en el fichero /etc/avahi/avahi-daemon.conf de cada cliente tenemos:
 

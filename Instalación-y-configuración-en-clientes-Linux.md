@@ -49,7 +49,9 @@ Si queremos controlar los clientes desde Gestión->Equipos hay que establecer un
 
       include "ssh_confidence_controlies" 
 
-Hay que recordar previamente colocar las claves públicas que se distribuirán a los clientes según se detalla en https://github.com/manumora/controlies/blob/master/puppet/ssh_confidence_controlies/LEEME.
+Hay que recordar previamente colocar las claves públicas que se distribuirán a los clientes según se detalla en
+
+https://github.com/manumora/controlies/blob/master/puppet/ssh_confidence_controlies/LEEME.
 
 ## 2. Aulas con thinclients.
 

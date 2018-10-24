@@ -21,13 +21,13 @@ Como lo normal es empezar probando en un conjunto restringido de máquinas y lue
               }
        }
 
-###1.2. Paquetes gestionados por pkgsync.
+### 1.2. Paquetes gestionados por pkgsync.
 
 Para que los paquetes no sean quitados por pkgsync no olvidemos poner en los mayhave correspondientes, añadir los paquetes curl (en todos), controlies-ltspserver (en los servidores de aula con thinclients) y controlies-client (en el resto). Normamente estos mayhaves están distribuidos por una tarea puppet desde el servidor nfs del centro, en la ruta /etc/puppet/files/xubuntu... 
 
 Otra opción posible es crear un fichero /etc/pkgsync/mayhave.d/mayhave.controlies o similar en cada pc cliente con los paquetes necesarios enumerados dentro.
 
-###1.3. Paquete pkpgcounter.
+### 1.3. Paquete pkpgcounter.
 
 Una de las dependencias de controlies-client/controlies-ltspserver es el paquete pkpgcounter. Ese paquete ya no existe en Ubuntu Bionic, pero la versión para Ubuntu Artful sigue siendo compatible y podemos descargarla a mano de:
 
@@ -35,7 +35,7 @@ http://mirrors.kernel.org/ubuntu/pool/universe/p/pkpgcounter/pkpgcounter_3.50-7.
 
 En nuestro caso el paquete ha sido metido en el repositorio privado de la red educativa, por lo que dentro de los centros si estará disponible para su instalación con apt-get.
 
-###1.4. Detección de clientes mediante avahi.
+### 1.4. Detección de clientes mediante avahi.
 
 Para que las máquinas cliente encendidas puedan ser visibles en tiempo real dentro del menú Gestión->Equipos debemos asegurarnos de que en el fichero /etc/avahi/avahi-daemon.conf de cada cliente tenemos:
 
@@ -43,7 +43,7 @@ Para que las máquinas cliente encendidas puedan ser visibles en tiempo real den
 
 Para que se anuncien en la red mediante avahi y el controlies del servidor los pueda detectar.
 
-###1.5. Clase ssh_confidence_controlies.
+### 1.5. Clase ssh_confidence_controlies.
 
 Si queremos controlar los clientes desde Gestión->Equipos hay que establecer una relación de confianza entre el servidor donde está controlies y los clientes. Instalaremos los certificados mediante la regla puppet:
 

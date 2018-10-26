@@ -91,6 +91,12 @@ Desde que recibimos el nuevo servidor, los servicios ldap, puppet y nfs están e
   
   Podemos obtener mas información para depurarlos con el enlace [siguiente](http://2tazasdelinux.blogspot.com.es/2016/09/depurar-errores-de-importacion-en.html).
 
+* Si durante la instalación aparece el error:
+
+          /var/web2py/applications/controlies/.ssh/id_rsa: No such file or directory
+
+Se soluciona instalando primero la versión 0.7.0-3 y luego la actual encima. La 0.7.0-3 se descarga de https://github.com/manumora/controlies/blob/af9e455602cfb57fa944ddcc75f00d100dbe16cf/packages/controlies_0.7.0-3_all.deb
+
 * Si se quiere acceder por la puerta trasera a la BBDD msql donde se almacena todo para consultar o realizar borrados de datos haremos en el servidor:
 
             apt-get install sqlite3

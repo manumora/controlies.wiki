@@ -53,6 +53,20 @@ Hay que recordar previamente colocar las claves públicas que se distribuirán a
 
 https://github.com/manumora/controlies/blob/master/puppet/ssh_confidence_controlies/LEEME.
 
+### 1.6. Problemas con la resolución de nombres.
+
+En ubuntu 18 todos los pc clientes tienen el servicio systemd-resolved para DNS + cacheo. Este servicio nos ha dado problemas intermitentes a la hora de resolver nombres dentro de la red local que con controlies se agudizan. Esto lleva a problemas de montaje de homes, funcionamiento de puppet, etc.
+
+La solución para evitar este problema no resuelto que hemos usado es:
+
+* Meter en /etc/hosts de cada pc cliente las IP de las máquinas importantes (servidor, ldap, puppetinstituto,...) para realizar una resolución local que nunca falle.
+
+      172.X.Y.Z servidor ldap puppetinstituto
+
+* Poner en /etc/systemd/resolved.conf el valor Cache=no, para deshabilitar el cacheo de nombres.
+
+Ambas soluciones nos han resultado efectivas en tanto en cuenta no se resuelvan los problemas con systemd-resolved.
+
 ## 2. Aulas con thinclients.
 
 La tarea puppet instala_controlies instala el paquete debian controlies-client en la mayoría los equipos exceptuando las aulas que todavía mantengamos con thinclients, en las cuales debe instalarse el paquete controlies-ltspserver.

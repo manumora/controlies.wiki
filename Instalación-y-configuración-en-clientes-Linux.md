@@ -138,7 +138,7 @@ Otra fuente de drivers es la página http://www.openprinting.org/printers, en el
 
 ### 4.3. Problemas con el pkpgcounter.
 
-Este programa ha sido desarrollado por Jerome Alet (http://www.pykota.com/software/pkpgcounter/), que siempre se presta a colaborar cuando hay problemas. Lo primero que tenemos que hacer es obtener el fichero bruto de la impresión que nos causa problemas. Para ello hay que editar el script /usr/share/controlies-client y añadir las siguientes lineas::
+Este programa ha sido desarrollado por Jerome Alet (http://www.pykota.com/software/pkpgcounter/), que siempre se presta a colaborar cuando hay problemas. Lo primero que tenemos que hacer es obtener el fichero bruto de la impresión que nos causa problemas. Para ello hay que editar el script /usr/share/controlies-client/seguimiento_impresion y añadir las siguientes lineas::
 
 	#!/bin/bash
 	......
